@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https: http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Task board · SIC Escrow on Base</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <strong class="brand"><img src="mark.svg" alt="" width="34" height="34"> SIC <span>Escrow</span></strong>
+    <div class="tools">
+      <span class="network"><i></i>Base mainnet</span>
+      <button id="options" aria-label="Configure RPC">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>RPC
+      </button>
+    </div>
+  </div></header>
+  <main class="wrap">
+    <div class="title">
+      <div><h1>Task board</h1><p id="sync" role="status">Reading Base mainnet…</p></div>
+      <button id="refresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5v6h-6M4 19v-6h6M20 11a8 8 0 0 0-14-4M4 13a8 8 0 0 0 14 4"/></svg>Refresh</button>
+    </div>
+    <div class="message" id="notice" role="alert" hidden></div>
+    <section class="summary" aria-label="Totals for this page">
+      <div><span>Open for work</span><strong id="open">—</strong></div>
+      <div><span>In progress</span><strong id="active">—</strong></div>
+      <div><span>Accepted</span><strong id="accepted">—</strong></div>
+      <div><span>Paid on accepted tasks</span><strong id="paid">—</strong> <b>USDC</b></div>
+    </section>
+    <div class="filters">
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+        <input type="search" id="query" placeholder="Search ID, address or hash" aria-label="Search tasks on this page">
+      </label>
+      <select aria-label="Filter by status" id="status"><option value="">All statuses</option></select>
+      <button id="sort" aria-label="Reverse task ID order">Newest first ↓</button>
+    </div>
+    <section id="list" aria-label="Escrow tasks" aria-busy="true">
+      <div class="columns" aria-hidden="true"><span>Task</span><span>Status</span><span>Posted · USDC</span><span>Worker</span><span>Deadline · UTC</span><span></span></div>
+      <div id="rows"><p class="empty">Looking up tasks…</p></div>
+    </section>
+    <nav><small id="count" aria-live="polite"></small><div id="pages" hidden><button id="prev">← Newer</button> <button id="next">Older →</button></div></nav>
+    <footer>
+      <span><b>SICEscrow v0.3.0</b> · <a id="contract" href="https://basescan.org/address/0x6a156bb17046cb941b79ac7691b242163f98a472">0x6a156bb17046cb941b79ac7691b242163f98a472</a></span>
+      <span>Read-only · No wallet required</span>
+    </footer>
+  </main>
+  <dialog id="settings" aria-labelledby="dialog-title">
+    <h2 id="dialog-title">Base RPC</h2>
+    <p>Use a public HTTPS endpoint. Leave blank for PublicNode with the official Base endpoint as fallback. Changes last only in this tab.</p>
+    <form id="form">
+      <label>RPC endpoint<input id="url" type="url" placeholder="https://base-rpc.publicnode.com" autocomplete="off"></label>
+      <small id="form-error" role="alert"></small>
+      <div class="tools"><button id="cancel" type="button">Cancel</button><button type="submit">Apply and refresh</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
